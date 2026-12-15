@@ -250,6 +250,9 @@ h1, h2, h3, .gamer-font {
     transform: scale(1.02);
 }
 
+.prod-card h3 { color: var(--ml-gold); margin-bottom: 6px; font-size: 1.15rem; }
+.prod-card p { font-size: 0.84rem; opacity: 0.88; }
+
 /* USER JOURNEY / STEPS */
 .step-grid {
     display: grid;
@@ -333,8 +336,21 @@ footer {
     box-shadow: 0 0 30px rgba(252, 224, 116, 0.3);
 }
 
-.box h3 { color: var(--ml-gold); margin-bottom: 15px; }
-.box ul { padding-left: 0; text-align: left; list-style: none; }
+.box h3 { color: var(--ml-gold); margin-bottom: 12px; }
+.search-produk {
+    width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    border: 1px solid #253354;
+    background: #090d18;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    outline: none;
+}
+.search-produk:focus { border-color: var(--ml-blue); }
+.box ul { padding-left: 0; text-align: left; list-style: none; max-height: 45vh; overflow-y: auto; }
 .box li { padding: 6px 0; border-bottom: 1px solid #1d273f; font-size: 0.88rem; color: #ccc; }
 
 /* FAKE SOCIAL PROOF TOAST */
@@ -389,7 +405,7 @@ footer {
 <section class="grid">
     <div class="card">
         <h3>📦 3 Produk Digital</h3>
-        <p>Beli 1 paket, bebas pilih 3 produk digital favorit dari ratusan pilihan!</p>
+        <p>Beli 1 paket, bebas pilih 3 produk digital favorit dari 600++ pilihan!</p>
     </div>
     <div class="card">
         <h3>🎯 Peluang Menang 25%</h3>
@@ -441,35 +457,35 @@ footer {
 
 <!-- KATALOG PRODUK DIGITAL SECTION -->
 <section class="section">
-    <h2 class="section-title">📂 PILIH 3 PRODUK DIGITAL KAMU</h2>
+    <h2 class="section-title">📂 PILIH 3 PRODUK DIGITAL KAMU (600++ KOLEKSI)</h2>
     <p style="text-align: center; font-size: 0.88rem; margin-bottom: 20px; opacity: 0.8;">
         Klik kategori di bawah untuk melihat rincian produk yang bisa kamu klaim setelah pembayaran:
     </p>
 
     <div class="grid">
         <div class="prod-card" onclick="openProduk('ebook')">
-            <h3>💰 Ebook & Ecourse Cuan</h3>
-            <p>16+ Panduan Bisnis & Monetisasi</p>
+            <h3>💰 Ebook Cuanable</h3>
+            <p>44 Paket Ebook & Panduan Bisnis</p>
         </div>
         <div class="prod-card" onclick="openProduk('video')">
-            <h3>🚀 Video Viral Factory</h3>
-            <p>35.000+ Bahan Konten Tanpa Watermark</p>
+            <h3>🚀 Video Factory</h3>
+            <p>130 Paket Bank Video & Konten Viral</p>
         </div>
         <div class="prod-card" onclick="openProduk('ai')">
-            <h3>🤖 AI & Auto Money Tools</h3>
-            <p>Prompt AI, Trading Bot & Scalper</p>
+            <h3>🤖 AI Money Tools</h3>
+            <p>9 Paket Bot AI & Koleksi Prompt</p>
         </div>
-        <div class="prod-card" onclick="openProduk('trading')">
-            <h3>📊 Trading & Profit Lab</h3>
-            <p>Indikator MT4 & Forex Gold Catcher</p>
+        <div class="prod-card" onclick="openProduk('profit')">
+            <h3>📊 Profit Lab</h3>
+            <p>94 Paket Trading, E-Course & Bisnis</p>
         </div>
-        <div class="prod-card" onclick="openProduk('creator')">
-            <h3>🎨 Creator & Design Hub</h3>
-            <p>Template PPT, IG Feed & Blogspot</p>
+        <div class="prod-card" onclick="openProduk('design')">
+            <h3>🎨 Design Hub</h3>
+            <p>274 Paket Template Canva, PPT & Grafis</p>
         </div>
-        <div class="prod-card" onclick="openProduk('entertainment')">
-            <h3>🎬 Entertainment Vault</h3>
-            <p>150 Game PC & FM 2024 Update MLBB</p>
+        <div class="prod-card" onclick="openProduk('vault')">
+            <h3>🎬 Premium Vault</h3>
+            <p>55 Paket Kreator, Game PC & Edukasi Anak</p>
         </div>
     </div>
 </section>
@@ -524,6 +540,7 @@ footer {
 <div id="popupProduk" onclick="closeProdukOutside(event)">
     <div class="box" onclick="event.stopPropagation()">
         <h3 id="produkTitle"></h3>
+        <input type="text" id="searchProduk" class="search-produk" placeholder="🔍 Cari nama produk di kategori ini..." oninput="filterProduk()">
         <ul id="produkList"></ul>
         <a href="http://lynk.id/ncv699/wwl8dxylpy8r" class="btn" style="display:block; margin-top:20px; font-size: 1rem;">ORDER PAKET INI & PILIH PRODUK</a>
         <button onclick="closeProduk()" style="background:none; border:none; color:#aaa; font-size:.8rem; margin-top:15px; cursor:pointer">Tutup Window</button>
@@ -537,116 +554,702 @@ footer {
 </div>
 
 <script>
-// KATALOG DATA PRODUK DIGITAL
+// KATALOG DATA PRODUK DIGITAL (606 PRODUK TERBARU)
 const produkData = {
-    ebook:{
-        title:"EBOOK & ECOURSE CUANABLE",
-        items:[
+    "ebook": {
+        "title": "💰 EBOOK CUANABLE (44 PRODUK)",
+        "items": [
             "Ebook 100 Juta Pertama dari Toko Online",
+            "Ebook Droship Mastery",
+            "Ebook Tutorial Banjir Orderan dari Etsy",
             "Ebook 125 Contekan Iklan Tinggal Copy Paste",
+            "Ebook Tutorial Shorts Siap Monet",
             "Ebook Modal AI dapat Cuan",
             "Ebook 200 Prompt AI Kucing",
             "Ebook 1000$ Per Bulan",
-            "Ebook Dropship Mastery",
             "Ebook Technical Analysis For Mega Profit",
-            "Ebook Tutorial Shorts Siap Monet",
-            "Ebook Tutorial Banjir Orderan dari Etsy",
             "Ebook Panduan Praktis Membuat Cerita Fiksi",
-            "Ecourse Dewa Selling",
-            "Ecourse Dropship Facebook",
-            "Ecourse Facebook Pro - Cara Cuan dari FB Pro",
-            "Ecourse Materi Komunitas Kreator",
-            "E-Course Digital Ads Mastery",
-            "Ecourse Youtube Alur Cerita Film"
+            "81 s.d 120 - 40 EBook Premium",
+            "Super EBook Affiliate Marketing",
+            "Mahir Sosial Media Marketing",
+            "Mahir Affiliate Marketing",
+            "EBook Cuan dari Si Ijo LYNK",
+            "EBook Passive Income dari Produk Digital",
+            "EBook Raih 1 Juta Pertama Jualan Produk Digital via Lynk",
+            "Canva Ebook - Vision Board",
+            "Canva Ebook - Side Hustle Planner",
+            "50+ Canva Ebook Bundle",
+            "50+ Ebook Bundle",
+            "Ebook Leads Generation",
+            "Ebook Melipatgandakan Konversi Iklan Bisnis",
+            "Membangun Lifestyle Bisnis",
+            "Ebook Time Priority",
+            "Ebook Social Media Marketing",
+            "Ebook Viral Marketing",
+            "Work From Home Busy Mom",
+            "E-book Cara Berjualan di WhatsApp",
+            "YouTube Faceless Automation",
+            "500 Digital Product Ideas",
+            "110 TikTok Hooks",
+            "10 STEP CEPAT: Bikin Produk Digital Kamu Laku",
+            "Cuancepet Jualan Produk Digital di Threads Effortless",
+            "Make Money Online",
+            "177+ Digital Product Ideas Guide Editable Canva",
+            "Materi lead untuk keperluan marketing online",
+            "Dokumen sosial media marketing",
+            "Isi Konten teks volume 1",
+            "Cara melipat gandakan konversi iklan bisnis",
+            "Work from home busy mom",
+            "Cara mengatur waktu",
+            "E-book belajar marketing di whatsapp",
+            "1000 ide produk digital"
         ]
     },
-    video:{
-        title:"VIDEO VIRAL FACTORY",
-        items:[
-            "Video Konten Lucu - Hiburan - No Watermark",
-            "Video Konten Kucing - No Watermark",
-            "3600+ Video Review Produk Unik",
-            "6.000++ Video Shopee Affiliate & Link",
-            "1500+ Video Konten Tools Tips Peralatan",
-            "1000+ Video Konten Mainan Anak Anak",
-            "1500+ Video Mobil Mewah Sport",
-            "1500+ Video Gagal Lucu",
-            "1000+ Video Alam Pemandangan",
+    "video": {
+        "title": "🚀 VIDEO FACTORY (130 PRODUK)",
+        "items": [
+            "Paket 35.000++ Video Konten - Video Konten Viral No Watermark Siap Upload",
             "7500 Video Konten Video Viral",
             "4500++ Video Sale Sosmed Tinggal Upload",
-            "1000+ Video Kuliner Unik India",
+            "Video Konten Story Whatsapp",
+            "6.000++ Video Berbagai Produk & Link Shopee Affiliate - Bikin Konten Anti Ribet",
+            "3600+ Video Review Produk Unik",
+            "1500+ Video Konten Tools Tips Peralatan",
+            "Video Konten Barang Unik Cina",
+            "Video Konten Review Makeup",
             "5000+ Video Konten Lucu Kocak",
+            "1500+ Video Konten Gagal Lucu",
+            "Video Konten Baper",
+            "Video Konten Kucing - Video Konten Viral No Watermark Siap Upload",
+            "Video Konten Kucing Part 2",
+            "Video Konten Lucu - Hiburan - Video Konten Viral No Watermark Siap Upload",
+            "Video Konten Lucu Part 2",
             "1000++ Cuplikan Film Siap Upload",
-            "1000+ Video Stock Footage Landscape Angker",
+            "Video Konten Cuplikan Film Korea",
+            "Video Konten Film Kartun",
+            "Video Konten Film Part",
+            "1000+ Video Konten Alam Pemandangan",
+            "1000+ Video Stock Footage Landscape Tema Angker",
+            "1000+ Video Stock Footage Landscape Tema Hantu",
+            "Video Konten Wisata",
+            "Video Konten Wisata Travel Swiss",
+            "1500+ Video Konten Mobil Mewah Sport",
+            "1000+ Video Konten Mainan Anak Anak",
+            "1000+ Video Kuliner Unik India",
+            "Video Konten Craft",
+            "Video Konten Desain Rumah Modern",
             "Video Konten Game Mobile Legend",
-            "Paket 35.000++ Video Konten No Watermark"
+            "Video Konten Islam",
+            "Video Konten Mainan Anak",
+            "Video Konten Mancing Mania",
+            "Video Konten Masakan",
+            "Video Konten Militer",
+            "Video Konten Motivasi",
+            "Video Konten Mukbang",
+            "Video Konten Sepak Bola",
+            "Video Konten Tutorial Desain",
+            "Bank Konten Affiliate - Produk Rumah Tangga 2",
+            "Bank Konten Affiliate - Produk Umum",
+            "Bank Konten Affiliate - Produk Fashion",
+            "Bank Konten Affiliate - Produk Anak/Mainan",
+            "Bank Konten Affiliate - Produk Update Campur",
+            "Bank Konten Affiliate - Produk Unik Viral",
+            "Bank Konten Affiliate - Produk Anak",
+            "Bank Konten Affiliate - 2600+ Produk Campur",
+            "Bank Konten Affiliate - Fashion Wanita",
+            "Bank Konten Affiliate - Mainan Anak",
+            "10+ Template Canva untuk Ending Youtube",
+            "10+ Template Reels & IG",
+            "10+ Template Youtube Intro",
+            "10+ Template Video Countdown",
+            "10+ Template Video Motivasi",
+            "10+ Template Video Presentasi",
+            "10+ Template Video Promosi",
+            "100 STOCK VIDEO FOOTAGE",
+            "100 STOCK MUSIC FREE COPYRIGHT",
+            "100 SOUND EFFECT FREE COPYRIGHT",
+            "3500+ Video Konten Motivasi Siap Upload",
+            "Luxury Live Video #1",
+            "Luxury Live Video #2",
+            "Luxury Live Video #3",
+            "Luxury Live Video #4",
+            "Luxury Live Video #5",
+            "Luxury Live Video #6",
+            "Faceless Aesthetic Video #1",
+            "Faceless Aesthetic Video #2",
+            "Faceless Aesthetic Video #3",
+            "Faceless Aesthetic Video #4",
+            "Faceless Aesthetic Video #5",
+            "Faceless Aesthetic Video #6",
+            "Faceless Aesthetic Video #7",
+            "Faceless Aesthetic Video #8",
+            "Aesthetic Video #1",
+            "Aesthetic Video #2",
+            "Aesthetic Video #3",
+            "Aesthetic Video #4",
+            "Aesthetic Video #5",
+            "Aesthetic Video #6",
+            "Aesthetic Video #7",
+            "Aesthetic Video #8",
+            "Aesthetic Video #9",
+            "Aesthetic Video #10",
+            "Aesthetic Video #11",
+            "Aesthetic Video #12",
+            "Aesthetic Video #13",
+            "1300+ Video Konten Sepakbola - Video Konten Viral No Watermark Siap Upload",
+            "1000+ Video Konten Tutorial Design - Video Konten Viral No Watermark Siap Upload",
+            "1900+ Video Konten Rumah - Vidkon Rumah Property Reels - Shorts - FYP",
+            "1100+ Video Konten Travel Korea - Video Konten Viral No Watermark Siap Upload",
+            "1100+ Video Konten Konstruksi - Video Konten Viral No Watermark Siap Upload",
+            "1300+ Video Konten Mainan Anak - Video Konten Viral No Watermark Siap Upload",
+            "2300+ Video Konten Memancing",
+            "50+ Video Konten Pramugari",
+            "125 Video Konten TEMA 6 Niche (Jalanan, Pantai, Alam, Hitam Elegan, Kota, Putih Aesthetic",
+            "50 Template Video Aqiqah",
+            "1800+ Video Konten Baperan - Video Konten Viral No Watermark Siap Upload",
+            "1700+ Video Konten Craft - Kerajinan Tangan Close Up Ready Upload Content Creators Sosmed",
+            "1000+ Reels Bundle Motivation",
+            "50 Template Video Ulang Tahun",
+            "50 Template Video Wisuda",
+            "Bundle Motion Background",
+            "Bundle Sound FX",
+            "File After Effect - Cigarettes",
+            "File After Effect - Drones",
+            "File After Effect - Fantasy",
+            "File After Effect - Fighting",
+            "File After Effect - Guns",
+            "File After Effect - Impacts & Explosions",
+            "File After Effect - Planes & Choppers",
+            "File After Effect - Risers",
+            "File After Effect - Scary",
+            "File After Effect - Scifi",
+            "File After Effect - Telephone",
+            "File After Effect - Tension",
+            "File After Effect - Cars",
+            "Video Masak - Update",
+            "Video Masak - Resep Continental",
+            "Video Masak - Resep Kue",
+            "Video Masak - Resep Diet",
+            "Video Masak - Nusantara",
+            "Motion Anak",
+            "Viral Hook Videos",
+            "Video Template Presentasi Luxury",
+            "20 Template Video Ucapan Lebaran 2025",
+            "500+ Character Animation",
+            "15 Template ppt video ucapan kemerdekaan",
+            "20 Template ppt video promosi hewan qurban"
         ]
     },
-    ai:{
-        title:"AI & AUTO MONEY TOOLS",
-        items:[
-            "Bot AI Chat-GPT ULTRASCALPER 15 Menit",
-            "Bot AI Chat-GPT PRIMESWING 1 Jam",
+    "ai": {
+        "title": "🤖 AI MONEY TOOLS (9 PRODUK)",
+        "items": [
             "Bot AI Chat-GPT MASTER CALL 12 tahun trained",
+            "Bot AI Chat-GPT PRIMESWING 1 Jam",
+            "Bot AI Chat-GPT ULTRASCALPER 15 Menit",
             "Tool Generator Prompt Voxel Forest Lab",
-            "Tool Prompt Alam Penenang Pikiran Gelisah"
+            "Tool Prompt Alam yang Menenangkan Pikiran Gelisah",
+            "100+ Melanin AI Photo",
+            "Template Notion - 500 ChatGPT Prompts To Unlock AI Superpowers",
+            "100,000+ ChatGPT Prompts",
+            "Cara dapat passive income dari ChatGPT"
         ]
     },
-    trading:{
-        title:"TRADING & PROFIT LAB",
-        items:[
+    "profit": {
+        "title": "📊 PROFIT LAB (94 PRODUK)",
+        "items": [
             "Bot Forex Gold Catcher V3",
-            "Indicator MT4 Pattern Candlestick",
+            "Indicator MT4 Pattern Penampil Pola Candlestick",
             "Indicator MT4 Short Trading",
-            "Indicator MT4 Spider Strategy"
+            "Indicator MT4 Spider Strategy",
+            "Ecourse Dewa Selling",
+            "E-Course Digital Ads Mastery",
+            "Ecourse Dropship Facebook",
+            "Ecourse Facebook Pro - Cara Cuan dari FB Pro",
+            "10+ Template Financial",
+            "150+ Rumus Excel Kantoran #1",
+            "Aplikasi Perhitungan Pesangon",
+            "Template Finansial",
+            "Template Finansial 2",
+            "Template Project Management",
+            "Tutorial Mahir Canva",
+            "Tutorial Canva Produk PLR",
+            "Tutorial Canva Produk PLR (Link Tambahan)",
+            "Mahir Landingpage",
+            "Mahir Capcut",
+            "Mahir Copywriting",
+            "Mahir FB Pro",
+            "Mahir Meta Ads / FB Ads",
+            "Mahir Elementor",
+            "Mahir Instagram Hack",
+            "Mahir Tiktok",
+            "Mahir Whatsapp Marketing",
+            "Mahir Website Master",
+            "Hook Konten Viral Video",
+            "Mahir Tiktok Ads",
+            "Mahir Facebook Ads Konversi",
+            "Mahir Reset Jualan Produk Digital Untuk Dijual",
+            "Mahir Desain via Powerpoint",
+            "50 ECourse Digital Marketing",
+            "400+ Link Affiliate Shopee",
+            "6000+ List Suplier Terlaris Shopee",
+            "8000+ List Suplier Terlaris Tokopedia",
+            "Video Belajar Mahir Website",
+            "Video Belajar Mahir Affiliate",
+            "Video Belajar Mahir Email",
+            "Video Belajar Mahir Telegram",
+            "Video Belajar Mahir WhatsApp",
+            "Video Belajar Mahir Facebook",
+            "Video Belajar Mahir Instagram",
+            "Video Belajar Mahir Membership",
+            "Video Belajar Mahir Copywriting",
+            "Video Belajar Mahir Landing Page",
+            "Video Belajar Mahir Lead Magnet",
+            "Video Belajar Mahir Online Marketing",
+            "Video Belajar Mahir FB Ads",
+            "Video Belajar Mahir Salespage",
+            "Video Belajar Mahir Desain Profit",
+            "Video Belajar Mahir Traffic",
+            "Video Belajar Mahir Branding",
+            "Video Belajar Mahir Instan Leads",
+            "Video Belajar Mahir Funnel",
+            "Video Belajar Mahir Email Profits",
+            "Video Belajar Formation Hashtag Instagram",
+            "Video Belajar Hashtag Instagram",
+            "Video Belajar SEO Instagram",
+            "Video Belajar Strategi Followers Instagram",
+            "Video Belajar Strategy Instagram",
+            "Video Belajar Personal Branding",
+            "Video Belajar Cara Membuat Web",
+            "Kelas Business Mastery",
+            "Video Belajar Mini Offer Formula",
+            "Instagram Growth Mastery",
+            "50+ Template Financial Excel Premum",
+            "100+ Premium Excel Template",
+            "Video belajar editing di pc",
+            "Video belajar mahir jualan online",
+            "Video belajar kolam telegram",
+            "Video Belajar jualan di whatsapp",
+            "Video Belajar viral/fyp",
+            "Formation instagram",
+            "Video belajar seo instagram",
+            "Video belajar Strategi instagram",
+            "Video belajar copywriting",
+            "Video Belajar digital marketing",
+            "Video belajar sales/jualan",
+            "Video belajar mahir agency",
+            "Video belajar dapat cuan dari email",
+            "Video belajar produktif netpreneur",
+            "Video belajar mahir wordpress",
+            "Video belajar mahir powerpoint",
+            "Video Belajar google slide",
+            "Video belajar mahir influencer marketing",
+            "Video belajar mahir automotion",
+            "video belajar Canva mobile",
+            "Video belajar comunity building",
+            "Video Belajar building konten",
+            "Video belajar team building",
+            "Video belajar dominasi sosmed",
+            "Video belajar mahir presentasi",
+            "50++ Financial Excel template"
         ]
     },
-    creator:{
-        title:"CREATOR & DESIGN HUB",
-        items:[
-            "Template PPT Pendidikan Guru Kreatif",
-            "Template PPT Presentation Maniac",
+    "design": {
+        "title": "🎨 DESIGN HUB (274 PRODUK)",
+        "items": [
             "Gudang Template Power Point V.02",
+            "Template Desain Power Point Pendidikan Guru Kreatif",
+            "Template Desain Power Point Presentation Maniac",
             "Template IG Feed dan Story",
-            "Template Tema Blogger Blogspot",
             "Premium Elementor Template",
-            "Toko Whatsapp Blogspot"
+            "Template Tema Blogger Blogspot",
+            "Toko Whatsapp Blogspot",
+            "3000+ Template Canva untuk Instagram",
+            "100+ Template CV by Canva",
+            "20+ Design Grafis Promosi",
+            "10+ Template Undangan Digital",
+            "Template Canva Kids, Cosmetics, Drink, Fashion, Herbal, Hijab",
+            "Template Canva Health",
+            "Template Canva Financial",
+            "Template Canva Marketing",
+            "Template Canva Kosmetik",
+            "Template Feeds Canva Fashion #1",
+            "Template Feeds Canva Fashion #2",
+            "Template Feeds Foods",
+            "Template Feeds Property",
+            "Template Feeds Training",
+            "Template Feeds Education",
+            "Template Feeds Islamic",
+            "Template Feeds Sale #1",
+            "Template Feeds Sale #2",
+            "3D Canva untuk Cover Product Digital",
+            "Website Canva 1",
+            "Website Canva 2",
+            "Website Canva 3",
+            "Website Canva 4",
+            "Website Canva 5",
+            "Website Canva 6",
+            "Website Canva 7",
+            "Website Canva 8",
+            "Website Canva 9",
+            "Website Canva 10",
+            "Website Canva 11",
+            "Website Canva 12",
+            "Website Canva 13",
+            "Website Canva 14",
+            "Website Canva 15",
+            "Website Canva 16",
+            "20+ Template Teacher & Student Template Excel",
+            "Template Lifestyle",
+            "Template Sekolah",
+            "Ribuan Template Presentasi PPT - Template Premium 1",
+            "Ribuan Template Presentasi PPT - Template Premium 2",
+            "Ribuan Template Presentasi PPT - Template Premium 3",
+            "Ribuan Template Presentasi PPT - Template Premium 4",
+            "Ribuan Template Presentasi PPT - Template Premium 5",
+            "Ribuan Template Presentasi PPT - Template Exclusive 1",
+            "Ribuan Template Presentasi PPT - Template Exclusive 2",
+            "Ribuan Template Presentasi PPT - Template Exclusive 3",
+            "Ribuan Template Presentasi PPT - Template Exclusive 4",
+            "Ribuan Template Presentasi PPT - Template Animasi 1",
+            "Ribuan Template Presentasi PPT - Template Animasi 2",
+            "Ribuan Template Presentasi PPT - Template Animasi 3",
+            "Ribuan Template Presentasi PPT - Template Animasi 4",
+            "400 TEMPLATE BANNER",
+            "610 Banner Exclusive",
+            "100+ Contoh Konten IG",
+            "20+ Desain Poster",
+            "40+ Ebook Cover",
+            "50+ Desain Microblog",
+            "60+ Desain Daily Sharing",
+            "70+ Desain Giveaway",
+            "190+ Desain Testimoni",
+            "200+ Desain Food & Drink",
+            "300+ Desain Promosi Jasa",
+            "300+ Desain Promosi 1",
+            "300+ Desain Promosi 2",
+            "300+ Desain Promosi 3",
+            "300+ Desain Promosi 4",
+            "300+ Desain Promosi 5",
+            "300+ Desain Promosi 6",
+            "100+ Infographics",
+            "Template Notion - Sosial Media Planner",
+            "Template Notion - Finance Tracker",
+            "Template Notion - Income Dashboard",
+            "Template Notion - Time Blocking",
+            "Template Notion - Planner",
+            "Template Notion - Student Planner",
+            "Template Notion - Habits Journal",
+            "Template Notion - Book Tracker",
+            "Template Notion - Student Dashboard",
+            "Template Notion - Habits Tracker",
+            "Template Notion - Kanban",
+            "Template Notion - Gantt Chart",
+            "Template Notion - Project Management",
+            "Template Notion - Team Task Tracking",
+            "Template Notion - Weight Loss Tracker - Body Transformation",
+            "Template Notion - Mental Health",
+            "Template Notion - Knowledge Vaulth",
+            "Template Notion - Notes",
+            "Template Notion - Advanced To-Do",
+            "Template Notion - Ideas",
+            "Template Notion - Vocabulary Tracker",
+            "Template Notion - Job Hunt Tracker",
+            "Template Notion - Password List",
+            "Template Notion - My English Learning for IELTS",
+            "Template Notion - Ideas Manager",
+            "Template Notion - Folders & Structure",
+            "Template Notion - Future Vision",
+            "Template Notion - TImeline of Events",
+            "205 Super Bundle Notion Template",
+            "Bundle Asset Photoshop 1",
+            "Bundle Asset Photoshop 2",
+            "Bundle Asset Photoshop 3",
+            "Bundle Asset Photoshop 4",
+            "Bundle Asset Photoshop 5",
+            "Bundle Asset Photoshop 6",
+            "Bundle Asset Photoshop 7",
+            "Bundle Asset Photoshop 8",
+            "Bundle Asset Photoshop 9",
+            "Bundle Asset Photoshop 10",
+            "Bundle Asset Photoshop 11",
+            "Bundle Asset Photoshop 12",
+            "Bundle Asset Photoshop 13",
+            "Bundle Asset Photoshop 14",
+            "Bundle Lightroom Preset 1",
+            "Bundle Lightroom Preset 2",
+            "Bundle Lightroom Preset 3",
+            "Bundle Lightroom Preset 4",
+            "Bundle Lightroom Preset 5",
+            "Bundle Lightroom Preset 6",
+            "Bundle Lightroom Preset 7",
+            "Bundle Lightroom Preset 8",
+            "Bundle Lightroom Preset 9",
+            "Bundle Lightroom Preset 10",
+            "Bundle Lightroom Preset 11",
+            "Bundle Lightroom Preset 12",
+            "Bundle Lightroom Preset 13",
+            "Bundle Lightroom Preset 14",
+            "Bundle Lightroom Preset 15",
+            "Bundle Lightroom Preset 16",
+            "Bundle Lightroom Preset 17",
+            "Bundle Lightroom Preset 18",
+            "Bundle Lightroom Preset 19",
+            "Bundle Lightroom Preset 20",
+            "Bundle Preset Film Maker / After Effects - Cine Puch",
+            "Bundle Preset Film Maker / After Effects - Cyber Punk",
+            "Bundle Preset Film Maker / After Effects - Hud 2.0",
+            "Bundle Preset Film Maker / After Effects - Pro Pack 1",
+            "Bundle Preset Film Maker / After Effects - Pro Pack 2",
+            "Bundle Preset Film Maker / After Effects - Liquid Element",
+            "Bundle Preset Film Maker / After Effects - Effect Kits #1",
+            "Bundle Preset Film Maker / After Effects - Effect Kits #2",
+            "Bundle Preset Film Maker / After Effects - Effect Kits #3",
+            "Bundle Preset Film Maker / After Effects - Effect Kits #4",
+            "Bundle Preset Film Maker / After Effects - Infinity Tools",
+            "Bundle Product Promo Icons - Icon Packs 1",
+            "Bundle Product Promo Icons - Icon Packs 2",
+            "Bundle Transitions Pack / Premiere Pro - Cinematic",
+            "Bundle Transitions Pack / Premiere Pro - Abstract",
+            "Bundle Transitions Pack / Premiere Pro - Icon",
+            "Bundle Transitions Pack / Premiere Pro - Info Graphic",
+            "Bundle Transitions Pack / Premiere Pro - Intro",
+            "Bundle Transitions Pack / Premiere Pro - Vintage & Retro",
+            "JSON Elementor Kit - Business & Services",
+            "JSON Elementor Kit - Blog & Podcast",
+            "JSON Elementor Kit - Creative & Design",
+            "24 Json Biolink",
+            "Elementor Pro",
+            "Panduan Penggunaan nomor 476 & 477",
+            "Wordpress Theme Premium (Part 1)",
+            "Wordpress Theme Premium (Part 2)",
+            "Wordpress Theme Premium (Part 3)",
+            "100 PPT Undangan Nikah",
+            "100+ Template Facebook Ads",
+            "Ratusan Template Facebook Ads",
+            "50 Template ID Card",
+            "70 Template T-Shirt",
+            "150 Template Insta Story",
+            "150 Template Thumbnail Youtube",
+            "150 Badge Stempel",
+            "Template Testimoni",
+            "150 Template Price Plan",
+            "150 ECover Template",
+            "3D Mockup",
+            "150 People Transparant",
+            "Nano Cartoon Character",
+            "Graphic Tools Affiliate Marketing",
+            "110 Template Viral Quote",
+            "180 Template Discount Label",
+            "Moslem Character Kit",
+            "910 Template Desain Islami",
+            "30 Desain Nasehat",
+            "Desain Timeline Blog",
+            "30 Desain Stories Telling",
+            "30 Desain Diskon Ramadhan",
+            "30 Desain Cara Order Produk",
+            "30 Desain Giveway",
+            "90 Desain Ucapan (Separasi IG)",
+            "30 Template Ucapan Idul Fitri",
+            "30 Template Ucapan Ramadhan",
+            "170+ Template Super Desain Promosi",
+            "90 Asset Shape Religi",
+            "30 Ramadhan Quote Luxury",
+            "4K Mobile Wallpaper - Text",
+            "4K Mobile Wallpaper - Sport",
+            "4K Mobile Wallpaper - People",
+            "4K Mobile Wallpaper - Misc",
+            "4K Mobile Wallpaper - Floral",
+            "4K Mobile Wallpaper - Auto",
+            "4K Mobile Wallpaper - Abstract",
+            "Mega Logo Collections - Premade",
+            "Mega Logo Collections - Vol 4",
+            "Mega Logo Collections - Vol 3",
+            "Mega Logo Collections - Vol 2",
+            "Mega Logo Collections - Vol 1",
+            "Mega Logo Collections - Vol 0",
+            "30 Motivational Aesthetic Reels",
+            "Tema WordPress TemaToko Insta",
+            "Tema WordPress TemaToko Food",
+            "Tema WordPress TemaToko Tiktok",
+            "50 Template Berbagai Niche Elementor",
+            "70 Template HUT RI Paket 2 PPT",
+            "70 Template HUT RI Paket 3 PPT",
+            "500 Template Ramadhan Paket 4 PPT",
+            "Graphics Bundle: Adobe After Effect 2.0",
+            "10.000 Lightroom Presets",
+            "350+ Wordpress Theme",
+            "50+ New Canva Template (Editable) + Lisensi Jual Kembali",
+            "[NEW] 1000+ Lightroom Preset (2026)",
+            "20 Template ppt promosi ramadhan",
+            "20 Template ppt ucapan idul fitri #2",
+            "20 Template ppt ramadhan promosi",
+            "20 Template story promosi ramadhan/idul fitri",
+            "20 Template Banner qurban",
+            "10 template ppt banner promosi",
+            "15 Template ppt ucapan qurban",
+            "43 template ppt untuk promosi di ig feed",
+            "16 Template ppt kemerdekaan untuk fb ads",
+            "Template keren ppt ucapan kemerdekaan",
+            "Template keren ppt promosi tema kemerdekaan",
+            "Template ppt untuk promosi/jualan tema kemerdekaan",
+            "Template ppt Banner promo sapi",
+            "16 Template ppt logo",
+            "8 Template ppt logo",
+            "Template ppt carousell",
+            "Template microblog",
+            "Template ppt fb cover promosi",
+            "Template ppt fb ads promosi",
+            "24 template ppt background",
+            "Template ppt nasehat ramadhan",
+            "81 Template ppt background keren",
+            "Banner promosi 5-template ppt",
+            "Template ppt jualan e-book tema online",
+            "Template ppt jualan e-book tema kemerdekaan",
+            "Template ppt jualan e-book di fb",
+            "Template ppt jualan di fb",
+            "Mockups produk digital",
+            "22 template Canva Instagram Luxury",
+            "105 template Canva Instagram story",
+            "Template Canva album",
+            "Template Canva Instagram water Collor",
+            "Template Instagram bussiness",
+            "Printable Tracker bundle",
+            "Digital produk planner",
+            "Printable Etsy Planner Canva",
+            "Shopify planner Canva",
+            "Printable weight loss journal /jurnal untuk diet",
+            "Template Canva vision journal",
+            "Template Canva journal mind",
+            "3 template Canva fitness bundle",
+            "15 resume template",
+            "Template planner excel",
+            "Template planner Notion untuk ibu rumah tangga",
+            "Template excell guru & murid",
+            "999+ Campur sari, template excel",
+            "Planner pengajar",
+            "Law of attraction planner",
+            "50 ppt umum",
+            "105 template wedding"
         ]
     },
-    entertainment:{
-        title:"ENTERTAINMENT VAULT",
-        items:[
+    "vault": {
+        "title": "🎬 PREMIUM VAULT (55 PRODUK)",
+        "items": [
+            "Ecourse Materi Komunitas Kreator",
+            "Ecourse Youtube Alur Cerita Film",
             "150 Game PC Dari Gamehouse",
-            "FM 2024 Update Liga Indonesia 2026"
+            "FM 2024 Update Liga Indonesia 2026",
+            "10.000+ Printable Kegiatan Anak - Premium Activity",
+            "30.000+ Coloring Books",
+            "5000+ Maze",
+            "Alphabet Tracing",
+            "Match the Objects",
+            "Math Worksheet",
+            "Number Tracing",
+            "Scissors Skills",
+            "10.000 Koleksi Mewarnai",
+            "Kum*n Series",
+            "Preschool Paud Learning",
+            "Printable Anak - Seri Alphabet",
+            "Printable Anak - Seri Benda di Sekitar Kita",
+            "Printable Anak - Seri Berhitung",
+            "Printable Anak - Seri Buah-buahan",
+            "Printable Anak - Seri Dino",
+            "Printable Anak - Seri Hewan",
+            "Printable Anak - Seri Kendaraan",
+            "Printable Anak - Seri Mengenal Tempat",
+            "Printable Anak - Seri Mengenal Tubuh",
+            "Printable Anak - Seri Mengenal Waktu",
+            "Printable Anak - Seri Profesi",
+            "Printable Anak - Seri Sayur-sayuran",
+            "70+ Worksheet Belajar Bahasa Inggris untuk Anak",
+            "20.000 Mega Bundle Digital",
+            "10.000+ Kids Educational Bundle",
+            "10.000 printable worksheet anak",
+            "Mewarnai alfabet untuk anak",
+            "4 pdf Edukasi anak bundle",
+            "Buku mewarnai anak",
+            "Bca KAKBAH",
+            "Bca Halloween",
+            "Buku cerita bahasa Inggris, bisa di edit",
+            "Bca rumah hewan",
+            "Bca siang dan malam",
+            "Belajar bahasa Inggris untuk anak",
+            "Bermain magnet",
+            "Bca tsunami",
+            "Bca lautan",
+            "Bca memahami banjir",
+            "Workbook anak",
+            "Bca keajaiban cuaca",
+            "Bca energi terbarukan",
+            "Bca bintang jatuh dan kosmik",
+            "Bca tenggelam atau mengambang",
+            "Bca misteri mikroba",
+            "Bca mari daur ulang",
+            "Bca mari beraksi",
+            "BCA (Buku cerita anak) mengamankan diri dari api",
+            "Buku Anak Gerhana matahari",
+            "25 buku cerita anak (1)"
         ]
     }
 };
 
-// MODAL FUNCTIONALITY
-function openProduk(k){
-    document.getElementById("popupProduk").style.display="flex";
-    document.getElementById("produkTitle").innerText=produkData[k].title;
-    let list="";
-    produkData[k].items.forEach(i=>{list+=`<li>• ${i}</li>`});
-    document.getElementById("produkList").innerHTML=list;
+let currentKategori = "";
+
+function renderProdukList(items) {
+    const ul = document.getElementById("produkList");
+    ul.innerHTML = "";
+    if (!items.length) {
+        const li = document.createElement("li");
+        li.textContent = "Produk tidak ditemukan.";
+        li.style.textAlign = "center";
+        li.style.opacity = "0.7";
+        ul.appendChild(li);
+        return;
+    }
+    items.forEach((item, idx) => {
+        const li = document.createElement("li");
+        li.textContent = `${idx + 1}. ${item}`;
+        ul.appendChild(li);
+    });
 }
 
-function closeProduk(){ document.getElementById("popupProduk").style.display="none"; }
-function closeProdukOutside(e){ if(e.target.id==="popupProduk") closeProduk(); }
+// MODAL FUNCTIONALITY
+function openProduk(k) {
+    currentKategori = k;
+    document.getElementById("popupProduk").style.display = "flex";
+    document.getElementById("produkTitle").innerText = produkData[k].title;
+    const searchInput = document.getElementById("searchProduk");
+    searchInput.value = "";
+    renderProdukList(produkData[k].items);
+    document.getElementById("produkList").scrollTop = 0;
+}
+
+function filterProduk() {
+    if (!currentKategori) return;
+    const keyword = document.getElementById("searchProduk").value.toLowerCase().trim();
+    const filtered = produkData[currentKategori].items.filter(item =>
+        item.toLowerCase().includes(keyword)
+    );
+    renderProdukList(filtered);
+}
+
+function closeProduk() { document.getElementById("popupProduk").style.display = "none"; }
+function closeProdukOutside(e) { if (e.target.id === "popupProduk") closeProduk(); }
 
 // FAKE SOCIAL PROOF TOAST
-const names=["Rizky MLBB","SultanGamer","Dewi_Ayu","Budi_Pro","Fajar_Mythic","Hendra_S","Putra_Gamer"];
-function randomPhone(){
-    const start=["0812","0813","0852","0877","0896"];
-    return start[Math.floor(Math.random()*start.length)]+"*****"+Math.floor(100+Math.random()*900);
+const names = ["Rizky MLBB", "SultanGamer", "Dewi_Ayu", "Budi_Pro", "Fajar_Mythic", "Hendra_S", "Putra_Gamer"];
+function randomPhone() {
+    const start = ["0812", "0813", "0852", "0877", "0896"];
+    return start[Math.floor(Math.random() * start.length)] + "*****" + Math.floor(100 + Math.random() * 900);
 }
 
-function showNotif(){
-    document.getElementById("notifName").innerText=names[Math.floor(Math.random()*names.length)];
-    document.getElementById("notifPhone").innerText=randomPhone();
-    const notif=document.getElementById("notif");
-    notif.style.display="block";
-    setTimeout(()=>{ notif.style.display="none"; }, 4000);
+function showNotif() {
+    document.getElementById("notifName").innerText = names[Math.floor(Math.random() * names.length)];
+    document.getElementById("notifPhone").innerText = randomPhone();
+    const notif = document.getElementById("notif");
+    notif.style.display = "block";
+    setTimeout(() => { notif.style.display = "none"; }, 4000);
 }
 setInterval(showNotif, 16000);
 </script>
